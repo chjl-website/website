@@ -1,6 +1,5 @@
 ---
 title: Training
-lede: The Cambridge Health Justice Lab mentors medical students, residents and fellows who want to use research to make health care more just.
 image: "/assets/img/photos/harvard-medical-school.jpg"
 image_alt: "The words Harvard Medical School carved above a building entrance"
 image_caption: ""

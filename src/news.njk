@@ -7,7 +7,7 @@ permalink: /news/
 {%- for n in collections.news -%}{%- if n.data.kind and not (n.data.kind in kinds) -%}{%- set kinds = (kinds.push(n.data.kind), kinds) -%}{%- endif -%}{%- endfor -%}
 <section class="wrap narrow section">
   <h1>News</h1>
-  <p class="lede">Media coverage of the lab's research, plus testimony, talks and lab announcements.</p>
+  <p class="lede">Media coverage of the lab's research, interviews with lab members, and congressional testimony.</p>
   <div class="chips" id="news-filter" role="group" aria-label="Show">
     <button type="button" class="chip is-on" data-kind="">All</button>
     {%- for k in kinds %}<button type="button" class="chip" data-kind="{{ k }}">{{ k }}</button>{% endfor %}

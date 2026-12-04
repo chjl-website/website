@@ -164,3 +164,10 @@ a.tag:hover { border-color: var(--accent); color: var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .trainee-spotlight { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .trainee-spotlight h2 { margin: 0 0 .4em; }
+
+/* News: the paper a story is about, and the outlets that covered it */
+.news-list .outlet a { font-weight: 700; }
+.news-study { color: var(--muted); font-size: .9rem; margin: .2em 0 0; }
+.news-study a { font-weight: 400 !important; }
+.pub-press { font-size: .9rem; margin: 0 0 8px; }
+.pub-press a { white-space: nowrap; }

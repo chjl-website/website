@@ -19,8 +19,8 @@
     <a class="brand" href="{{ '/' }}"><img class="brand-mark" src="{{ '/assets/img/brand/chjl-mark.png' }}" alt="" width="24" height="48"><span class="brand-name">{{ site.name }}</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
-      {% set navItems = [["/about/","About"],["/people/","People"],["/publications/","Publications"],["/news/","News"],["/training/","Training"],["/contact/","Contact"]] %}
-      {% for item in navItems %}<a href="{{ item[0] }}"{% if page.url.startsWith(item[0]) %} aria-current="page"{% endif %}>{{ item[1] }}</a>{% endfor %}
+      {% set navItems = [["/","Home"],["/about/","About"],["/people/","People"],["/publications/","Publications"],["/news/","News"],["/training/","Training"],["/contact/","Contact"]] %}
+      {% for item in navItems %}<a href="{{ item[0] }}"{% if (page.url == "/" if item[0] == "/" else page.url.startsWith(item[0])) %} aria-current="page"{% endif %}>{{ item[1] }}</a>{% endfor %}
       <a class="nav-donate" href="{{ '/donate/' }}">Donate</a>
     </nav>
   </div>

@@ -86,6 +86,39 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("limit", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("count", (arr) => arr.length);
 
+  // News page entries. Stories about the same paper (same pmid) show as one entry,
+  // led by the story marked `lead: true` (or the newest), with every outlet linked.
+  eleventyConfig.addFilter("newsEntries", (news, pubs, people) => {
+    const byPmid = new Map();
+    for (const p of pubs || []) if (p.data.pmid) byPmid.set(String(p.data.pmid), p);
+    const out = [], seen = new Map();
+    for (const n of news || []) {
+      const key = n.data.pmid ? String(n.data.pmid) : null;
+      if (key && seen.has(key)) { seen.get(key).items.push(n); continue; }
+      const e = { date: n.date, items: [n], pub: key ? byPmid.get(key) || null : null };
+      if (key) seen.set(key, e);
+      out.push(e);
+    }
+    for (const e of out) {
+      e.lead = e.items.find((i) => i.data.lead) || e.items[0];
+      e.date = e.lead.date;
+      e.items = [e.lead, ...e.items.filter((i) => i !== e.lead)];
+      e.kinds = [...new Set(e.items.map((i) => i.data.kind).filter(Boolean))];
+      e.kind = e.kinds.includes("In the news") ? "In the news" : e.kinds[0] || "";
+      // Name the lab members on interviews and testimony, unless the headline already does.
+      const title = String(e.lead.data.title || "");
+      e.who = e.pub ? [] : refs(e.lead.data.members)
+        .map((slug) => (people || []).find((x) => x.page.fileSlug === slug))
+        .filter(Boolean).map((x) => x.data.name)
+        .filter((name) => !title.includes(name.replace(/\(.*?\)/g, "").trim().split(/\s+/).pop()));
+    }
+    return out.sort((a, b) => b.date - a.date);
+  });
+  // Media stories about one paper, for its entry in publication lists.
+  eleventyConfig.addFilter("newsFor", (pmid, news) =>
+    pmid ? (news || []).filter((n) => n.data.outlet && n.data.link && String(n.data.pmid || "") === String(pmid)) : []
+  );
+
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: "njk",

@@ -132,6 +132,8 @@ content:
     view: { fields: [title] }
     fields:
       - { name: title, label: Title, type: string }
+      - { name: hide_title, label: "Hide the page title", type: boolean }
+      - { name: intro, label: "Paragraph above the photo", type: text }
       - { name: lede, label: Opening line, type: text }
       - { name: image, label: Photo, type: image }
       - { name: image_alt, label: Photo description (for screen readers), type: string }

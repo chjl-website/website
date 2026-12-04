@@ -2,10 +2,9 @@
 title: About the lab
 image: "/assets/img/photos/cha-cambridge-hospital.jpg"
 image_alt: "CHA Cambridge Hospital on Cambridge Street, with its main entrance sign"
-image_caption: "The lab is based at CHA Cambridge Hospital."
+hide_title: true
+intro: "The Cambridge Health Justice Lab studies how the financing, coverage, accessibility and quality of health care affect people who are poor, uninsured or face discrimination. The lab is based in the Department of Medicine at Cambridge Health Alliance and Harvard Medical School."
 ---
-The Cambridge Health Justice Lab studies how the financing, coverage, accessibility and quality of health care affect people who are poor, uninsured or face discrimination. The lab is based in the Department of Medicine at Cambridge Health Alliance and Harvard Medical School.
-
 ## Research contributions
 
 Lab members have published more than 200 scientific articles, including widely cited studies of:

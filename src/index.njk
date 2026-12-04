@@ -34,7 +34,7 @@ title: Cambridge Health Justice Lab
 </section>
 
 <section class="wrap section">
-  <div class="section-head"><h2>The team</h2><a class="text-link" href="{{ '/people/' }}">All people</a></div>
+  <div class="section-head"><h2><a href="{{ '/people/' }}">People</a></h2></div>
   <ul class="team-strip">
     {% for p in collections.people | where("group", "current") %}
     <li><a href="{{ p.url }}">{% if p.data.photo %}<img class="avatar" src="{{ p.data.photo }}" alt="" loading="lazy">{% else %}<span class="avatar avatar-initials" aria-hidden="true">{{ p.data.name | initials }}</span>{% endif %}<span>{{ p.data.name }}</span></a></li>

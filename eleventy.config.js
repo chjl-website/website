@@ -77,8 +77,10 @@ export default function (eleventyConfig) {
     return p ? p.data.name : slug;
   });
   eleventyConfig.addFilter("pubLink", (d) => d.url || (d.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${d.pmid}/` : ""));
-  eleventyConfig.addFilter("readableDate", (date) =>
-    new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  eleventyConfig.addFilter("readableDate", (date, monthOnly) =>
+    new Date(date).toLocaleDateString("en-US", monthOnly
+      ? { year: "numeric", month: "long", timeZone: "UTC" }
+      : { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
   );
   eleventyConfig.addFilter("initials", (name) => name.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join(""));
   eleventyConfig.addFilter("year", () => new Date().getFullYear());

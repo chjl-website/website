@@ -68,6 +68,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date }
+      - { name: month_only, label: "Show month only (exact day unknown)", type: boolean }
       - name: kind
         label: Kind
         type: select

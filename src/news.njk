@@ -16,7 +16,7 @@ permalink: /news/
     {%- for e in collections.news | newsEntries(collections.publications, collections.people) %}
     {%- set n = e.lead %}{%- set href = n.data.link if n.data.external else n.url %}
     <li data-kind="{{ e.kinds | join('|') }}">
-      <p class="eyebrow">{{ e.date | readableDate }}{% if e.kind %} · {{ e.kind }}{% endif %}</p>
+      <p class="eyebrow">{{ e.date | readableDate(e.lead.data.month_only) }}{% if e.kind %} · {{ e.kind }}{% endif %}</p>
       {%- if n.data.outlet %}
       <p class="outlet">{% if e.items.length > 1 %}{% for i in e.items %}{% if i.data.outlet %}{% if not loop.first %} · {% endif %}<a href="{{ i.data.link }}">{{ i.data.outlet }}</a>{% endif %}{% endfor %}{% else %}{{ n.data.outlet }}{% endif %}</p>
       {%- endif %}

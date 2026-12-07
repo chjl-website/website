@@ -61,7 +61,7 @@ title: Cambridge Health Justice Lab
     <div class="section-head"><h2>In the news</h2><a class="text-link" href="{{ '/news/' }}">All news</a></div>
     <ul class="news-list">
       {% for e in collections.news | newsEntries(collections.publications, collections.people) | limit(5) %}{% set n = e.lead %}
-      <li><p class="eyebrow">{{ e.date | readableDate }}{% if n.data.outlet %} · {% for i in e.items %}{% if i.data.outlet %}{% if not loop.first %}, {% endif %}{{ i.data.outlet }}{% endif %}{% endfor %}{% elif e.kind %} · {{ e.kind }}{% endif %}</p><a href="{{ n.data.link if n.data.external else n.url }}">{{ n.data.title }}</a></li>
+      <li><p class="eyebrow">{{ e.date | readableDate(e.lead.data.month_only) }}{% if n.data.outlet %} · {% for i in e.items %}{% if i.data.outlet %}{% if not loop.first %}, {% endif %}{{ i.data.outlet }}{% endif %}{% endfor %}{% elif e.kind %} · {{ e.kind }}{% endif %}</p><a href="{{ n.data.link if n.data.external else n.url }}">{{ n.data.title }}</a></li>
       {% endfor %}
     </ul>
   </div>

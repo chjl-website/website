@@ -21,9 +21,8 @@ jobs:
       - run: npm ci || npm install
       - run: npx @11ty/eleventy
         env:
-          # Defaults to "/website/" while the site is at chjl-website.github.io/website/;
-          # set the PATH_PREFIX variable to "/" once the lab's own domain points here.
-          PATH_PREFIX: ${{ vars.PATH_PREFIX || '/website/' }}
+          # The site is served at www.cambridgehealthjusticelab.org, so pages live at the root.
+          PATH_PREFIX: ${{ vars.PATH_PREFIX || '/' }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:
